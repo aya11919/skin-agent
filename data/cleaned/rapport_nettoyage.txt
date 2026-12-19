@@ -1,0 +1,152 @@
+============================================================
+  DATASET ACNE — df.csv
+============================================================
+
+[AVANT] Shape : (687, 2)
+Colonnes : ['Unnamed: 0', 'files']
+
+Null values :
+Unnamed: 0    0
+files         0
+
+Duplicates : 0
+
+Aperçu :
+   Unnamed: 0      files
+0           0   /1/1.jpg
+1           1   /1/2.jpg
+2           2   /1/3.jpg
+3           3  /10/1.jpg
+4           4  /10/2.jpg
+
+[FIX] Colonne index renommée en 'idx'
+[FIX] Doublons supprimés : 0
+[FIX] Lignes nulles supprimées : 0
+
+[CHECK] Chemins fichiers invalides : 0
+
+[CHECK] Vérification existence des images (sample 50)...
+Images trouvées (sur 50) : 50/50
+Images manquantes total : 0
+
+[APRÈS] Shape : (687, 2)
+
+[SAVE] Acne nettoyé → C:\Users\dell\Desktop\skin_agent\data\cleaned\acne_cleaned.csv
+
+============================================================
+  DATASET CANCER — HAM10000_metadata.csv
+============================================================
+
+[AVANT] Shape : (10015, 7)
+Colonnes : ['lesion_id', 'image_id', 'dx', 'dx_type', 'age', 'sex', 'localization']
+
+Null values :
+lesion_id        0
+image_id         0
+dx               0
+dx_type          0
+age             57
+sex              0
+localization     0
+
+Duplicates (toutes colonnes) : 0
+
+Distribution 'dx' (diagnostic):
+dx
+nv       6705
+mel      1113
+bkl      1099
+bcc       514
+akiec     327
+vasc      142
+df        115
+
+Distribution 'dx_type':
+dx_type
+histo        5340
+follow_up    3704
+consensus     902
+confocal       69
+
+Distribution 'sex':
+sex
+male       5406
+female     4552
+unknown      57
+
+Distribution 'localization':
+localization
+back               2192
+lower extremity    2077
+trunk              1404
+upper extremity    1118
+abdomen            1022
+face                745
+chest               407
+foot                319
+unknown             234
+neck                168
+scalp               128
+hand                 90
+ear                  56
+genital              48
+acral                 7
+
+Age stats:
+count    9958.000000
+mean       51.863828
+std        16.968614
+min         0.000000
+25%        40.000000
+50%        50.000000
+75%        65.000000
+max        85.000000
+
+[FIX] Doublons stricts supprimés : 0
+[CHECK] Doublons image_id : 0
+[FIX] image_id dupliqués supprimés : 0
+[FIX] NaN 'age' imputés par médiane par 'dx' : 57
+[FIX] Normalisation texte (strip + lower) appliquée
+
+[CHECK] Âges aberrants (<0 ou >120) : 0
+
+[CHECK] Vérification existence images cancer (sample 50)...
+Images trouvées (sur 50) : 50/50
+Images manquantes total : 0
+
+[ADD] Colonne 'image_path' ajoutée
+
+[APRÈS] Shape : (10015, 8)
+
+Null values restantes :
+lesion_id       0
+image_id        0
+dx              0
+dx_type         0
+age             0
+sex             0
+localization    0
+image_path      0
+
+Distribution 'dx' finale:
+dx
+nv       6705
+mel      1113
+bkl      1099
+bcc       514
+akiec     327
+vasc      142
+df        115
+
+[SAVE] Cancer nettoyé → C:\Users\dell\Desktop\skin_agent\data\cleaned\cancer_cleaned.csv
+
+============================================================
+  RÉSUMÉ DU NETTOYAGE
+============================================================
+
+Dataset Acne    : 687 lignes, 2 colonnes
+Dataset Cancer  : 10015 lignes, 8 colonnes
+
+Fichiers sauvegardés dans : C:\Users\dell\Desktop\skin_agent\data\cleaned
+  - acne_cleaned.csv
+  - cancer_cleaned.csv

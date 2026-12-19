@@ -1,0 +1,72 @@
+============================================================
+  NETTOYAGE IMAGES — DATASET ACNE
+============================================================
+
+📂 Scan Acne — 687 images à analyser...
+   ... 500/687 traités
+
+   ✅ Images valides     : 687
+   ❌ Corrompues         : 0
+   ⚠️  Trop petites       : 0
+   🔁 Doublons           : 0
+
+[OK] Aucune image problématique — CSV Acne inchangé
+[SAVE] C:\Users\dell\Desktop\skin_agent\data\cleaned\acne_cleaned.csv mis à jour (687 lignes)
+
+============================================================
+  NETTOYAGE IMAGES — DATASET CANCER (HAM10000)
+============================================================
+
+📂 Scan Cancer — 10015 images à analyser...
+   ... 500/10015 traités
+   ... 1000/10015 traités
+   ... 1500/10015 traités
+   ... 2000/10015 traités
+   ... 2500/10015 traités
+   ... 3000/10015 traités
+   ... 3500/10015 traités
+   ... 4000/10015 traités
+   ... 4500/10015 traités
+   ... 5000/10015 traités
+   ... 5500/10015 traités
+   ... 6000/10015 traités
+   ... 6500/10015 traités
+   ... 7000/10015 traités
+   ... 7500/10015 traités
+   ... 8000/10015 traités
+   ... 8500/10015 traités
+   ... 9000/10015 traités
+   ... 9500/10015 traités
+   ... 10000/10015 traités
+
+   ✅ Images valides     : 10013
+   ❌ Corrompues         : 0
+   ⚠️  Trop petites       : 0
+   🔁 Doublons           : 2
+
+   Doublons (image = copie de) :
+     - ISIC_0029861.jpg  ≡  ISIC_0024366.jpg
+     - ISIC_0029938.jpg  ≡  ISIC_0024777.jpg
+
+[FIX CSV] Cancer : 2 lignes supprimées du CSV
+[SAVE] C:\Users\dell\Desktop\skin_agent\data\cleaned\cancer_cleaned.csv mis à jour (10013 lignes)
+
+============================================================
+  RÉSUMÉ NETTOYAGE IMAGES
+============================================================
+
+╔══════════════════════════════════════════════════════╗
+║          DATASET ACNE (687 images)
+╠══════════════════════════════════════════════════════╣
+║  ✅ Valides              : 687
+║  ❌ Corrompues           : 0
+║  ⚠️  Trop petites (<32px) : 0
+║  🔁 Doublons             : 0
+╠══════════════════════════════════════════════════════╣
+║          DATASET CANCER (10015 images)
+╠══════════════════════════════════════════════════════╣
+║  ✅ Valides              : 10013
+║  ❌ Corrompues           : 0
+║  ⚠️  Trop petites (<32px) : 0
+║  🔁 Doublons             : 2
+╚══════════════════════════════════════════════════════╝

@@ -1,0 +1,13 @@
+Age_Group,Skin_Type,Skin_Subtype,Internal_Type,Concern,Sensitivity,Ingredients,Concentrations,Effects
+19-24,Oily,Peau grasse,Exfoliant doux,Acne,No,NIACINAMIDE + ZINC PCA,2-5% + 0.5-1%,Aide à réguler l'apparence du sébum et à apaiser
+19-24,Oily,Peau grasse,Hydratant léger,Acne,No,GLYCERIN + PANTHENOL,2-5% + 1-5%,Hydrate et soutient le confort cutané
+19-24,Oily,Peau grasse,Actif apaisant,Acne,Yes,NIACINAMIDE + PANTHENOL,2-5% + 1-5%,Aide à apaiser et à soutenir la barrière cutanée
+19-24,Combination,Peau mixte,Actif apaisant,Acne,No,NIACINAMIDE + ZINC PCA,2-5% + 0.5-1%,Aide à réguler l'apparence du sébum et à apaiser
+25-36,Normal,Peau normale,Hydratant,Wrinkles,No,GLYCERIN + HYALURONIC ACID,2-5% + 0.1-2%,Hydrate et améliore temporairement l'aspect de la peau
+25-36,Normal,Peau normale,Actif cosmétique,Wrinkles,No,NIACINAMIDE + PEPTIDES,2-5% + selon formule,Aide à améliorer l'apparence du teint et de la texture
+25-36,Dry,Peau sèche,Hydratant,Wrinkles,No,GLYCERIN + CERAMIDES,2-5% + selon formule,Aide à hydrater et à soutenir la barrière cutanée
+25-36,Combination,Peau mixte,Hydratant léger,Wrinkles,Yes,GLYCERIN + PANTHENOL,2-5% + 1-5%,Hydrate et soutient le confort cutané
+37-50,Oily,Peau grasse,Actif cosmétique,Dark Spots,No,NIACINAMIDE + AZELAIC ACID,2-5% + 5-10%,Aide à améliorer l'apparence des marques et irrégularités
+37-50,Normal,Peau normale,Actif cosmétique,Dark Spots,No,NIACINAMIDE + VITAMIN C,2-5% + selon formule,Aide à améliorer l'apparence de l'éclat et du teint
+37-50,Dry,Peau sèche,Hydratant,Dark Spots,Yes,GLYCERIN + PANTHENOL,2-5% + 1-5%,Hydrate et soutient le confort cutané
+51+,Normal,Peau normale,Hydratant,Wrinkles,No,GLYCERIN + HYALURONIC ACID,2-5% + 0.1-2%,Hydrate et améliore temporairement l'aspect de la peau

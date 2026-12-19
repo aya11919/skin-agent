@@ -1,0 +1,35 @@
+============================================================
+  PREPROCESSING & SPLIT — SKIN AGENT
+============================================================
+
+📊 HAM10000 — Total : 10013 images (7470 lésions)
+   Train : 6980 images (5229 lésions)
+   Val   : 1531 images (1120 lésions)
+   Test  : 1502 images (1121 lésions)
+   ✅ Vérification zéro fuite lesion_id : OK
+
+Distribution par classe :
+       train   val  test
+dx                      
+nv      4682  1017  1004
+mel      773   173   167
+bkl      772   160   167
+bcc      361    82    71
+akiec    222    53    52
+vasc      99    22    21
+df        71    24    20
+
+⚖️ Poids de classes (balanced, calculés sur train) :
+   nv     : 0.2130
+   mel    : 1.2900
+   bkl    : 1.2916
+   bcc    : 2.7622
+   akiec  : 4.4916
+   vasc   : 10.0722
+   df     : 14.0443
+
+📊 ACNE — Total : 687 images (229 patients)
+   Train : 480 images (160 patients)
+   Val   : 102 images (34 patients)
+   Test  : 105 images (35 patients)
+   ✅ Vérification zéro fuite patient_id : OK

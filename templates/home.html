@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Skin ” Peau, OCR & Actifs</title>
+  <link rel="stylesheet" href="/static/css/home.css?v=16" />
+</head>
+<body>
+  <div class="card">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <div class="eyebrow">ASSISTANT DE PEAU</div>
+        <h1>Analyse cutanée</h1>
+        <p class="sub">Import et validation locale des photos de peau.</p>
+      </div>
+      <div class="account-actions">
+        <div class="profile-panel" aria-label="Profil connecté">
+          <span class="profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.8 19c.7-3.1 2.8-4.7 6.2-4.7s5.5 1.6 6.2 4.7"></path></svg>
+          </span>
+          <span class="profile-meta"><strong>Mon profil</strong><small><!--ACCOUNT_EMAIL--></small></span>
+        </div>
+        <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-heading">ESPACE DE TRAVAIL</div>
+        <nav class="tabs" aria-label="Navigation principale">
+          <button class="tab-btn active" onclick="switchTab('skin', this)"><span class="nav-index">01</span><span class="nav-copy"><strong>Analyser l’acné</strong><small>Masque des zones candidates</small></span></button>
+          <button class="tab-btn" onclick="switchTab('ocr', this)"><span class="nav-index">02</span><span class="nav-copy"><strong>Scanner une étiquette</strong><small>Lecture des ingrédients INCI</small></span></button>
+          <button class="tab-btn" onclick="switchTab('actifs', this)"><span class="nav-index">03</span><span class="nav-copy"><strong>Actifs & profil</strong><small>Informations de soin</small></span></button>
+          <button class="tab-btn" onclick="switchTab('chat', this)"><span class="nav-index">04</span><span class="nav-copy"><strong>Assistant</strong><small>Poser une question</small></span></button>
+        </nav>
+        <div class="sidebar-note">Sélectionnez une rubrique pour afficher ses outils.</div>
+      </aside>
+      <main class="content">
+    <!-- ONGLET 1 : PEAU -->
+    <div id="panel-skin" class="panel active">
+      <div class="skin-layout">
+        <section class="skin-card skin-source-card">
+          <div class="section-kicker">ÉTAPE 01 · PHOTO</div>
+          <h2>Analyser une photo d’acné</h2>
+          <p class="skin-hint">Choisissez une photo nette et bien éclairée. L’analyse est une estimation automatique.</p>
+          <label class="upload-box skin-upload-box" for="skinInput">
+            <span class="upload-icon" aria-hidden="true">+</span>
+            <span id="skinText"><strong>Importer une photo</strong><br />JPG ou PNG</span>
+            <input type="file" id="skinInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+          </label>
+          <div class="preview skin-preview" id="skinPreview"><img id="skinImg" alt="Aperçu de la photo" /></div>
+          <div class="skin-summary info-box" id="skinSummary" hidden aria-live="polite"></div>
+          <button class="btn" id="skinBtn" disabled>Analyser la photo</button>
+        </section>
+        <section class="skin-card skin-analysis-card">
+          <div class="section-kicker">ÉTAPE 02 · RÉSULTAT</div>
+          <h2>Zones candidates</h2>
+          <p class="skin-hint">Le rouge indique les zones proposées par le modèle.</p>
+          <div class="skin-empty" id="skinEmpty">
+            <span class="skin-empty-icon">01</span>
+            <strong>En attente d’une photo</strong>
+            <p>Après l’analyse, le masque et la superposition apparaîtront ici.</p>
+          </div>
+          <div class="result skin-result" id="skinResult"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ONGLET 2 : OCR -->
+    <div id="panel-ocr" class="panel">
+      <label class="upload-box" for="ocrInput">
+        <div id="ocrText"> <strong>Choisir une photo d'étiquette (ingrédients INCI)</strong></div>
+        <input type="file" id="ocrInput" accept="image/*" />
+      </label>
+      <p class="skin-hint">Pour essayer, photographiez la liste INCI au dos d’un vrai produit. Exemples de fiches officielles :
+        <a href="https://www.cerave.fr/nos-produits/nettoyants/gel-moussant-anti-imperfections" target="_blank" rel="noopener noreferrer">CeraVe</a> ·
+        <a href="https://www.bioderma.fr/p/sebium-serum" target="_blank" rel="noopener noreferrer">Bioderma</a> ·
+        <a href="https://www.laroche-posay.fr/gammes/visage/effaclar/effaclar-duo-m-soin-triple-correction-anti-imperfections/LRP_174.html" target="_blank" rel="noopener noreferrer">La Roche-Posay</a>.
+      </p>
+      <div class="checks">
+        <label><input type="checkbox" id="ocrPregnant" /> Grossesse</label>
+        <label><input type="checkbox" id="ocrSensitive" /> Peau sensible</label>
+      </div>
+      <label class="field" style="margin-top:8px">Allergies (séparées par des virgules, optionnel)
+        <input type="text" id="ocrAllergies" placeholder="ex: parfum, salicylic acid" />
+      </label>
+      <div class="preview" id="ocrPreview"><img id="ocrImg" alt="Aperçu étiquette" /></div>
+      <button class="btn" id="ocrBtn" disabled>Lire & vérifier compatibilité</button>
+      <div class="result" id="ocrResult"></div>
+      <label class="field" style="margin-top:14px">Problème concerné par le produit
+        <select id="llmProblem">
+          <option value="acné">Acné</option>
+          <option value="taches pigmentaires">Taches pigmentaires</option>
+          <option value="rougeurs">Rougeurs</option>
+          <option value="sécheresse">Sécheresse</option>
+        </select>
+      </label>
+      <label class="field" style="margin-top:8px">Ingrédients INCI (remplis par l’OCR, modifiables)
+        <textarea id="llmIngredients" rows="4" placeholder="Scannez une étiquette ou collez ici la liste des ingrédients"></textarea>
+      </label>
+      <button class="btn" id="llmEvaluateBtn">Réévaluer le produit</button>
+      <div class="result" id="llmEvaluateResult" aria-live="polite"></div>
+    </div>
+
+    <!-- ONGLET 3 : ACTIFS -->
+    <div id="panel-actifs" class="panel">
+      <div class="grid">
+        <label class="field">Tranche d'âge
+          <select id="ageGroup">
+            <option value="14-18">14-18</option>
+            <option value="19-24" selected>19-24</option>
+            <option value="25-36">25-36</option>
+            <option value="37-45">37-45</option>
+            <option value="45+">45+</option>
+          </select>
+        </label>
+        <label class="field">Type de peau
+          <select id="skinType">
+            <option value="Normal">Normal</option>
+            <option value="Dry">Dry (Sèche)</option>
+            <option value="Oily" selected>Oily (Grasse)</option>
+            <option value="Combination">Combination (Mixte)</option>
+          </select>
+        </label>
+        <label class="field">Problème ciblé
+          <select id="concern">
+            <option value="Acne" selected>Acne (Acné)</option>
+            <option value="Dark Circles">Dark Circles (Cernes)</option>
+            <option value="Dark Spots">Dark Spots (Taches brunes)</option>
+            <option value="Dullness">Dullness (Teint terne)</option>
+            <option value="Hyperpigmentation">Hyperpigmentation</option>
+            <option value="Open Pores">Open Pores (Pores dilatés)</option>
+            <option value="Redness">Redness (Rougeurs)</option>
+            <option value="Sun Tan">Sun Tan (Bronzage / soleil)</option>
+            <option value="Whiteheads / Blackheads">Points noirs / blancs</option>
+            <option value="Wrinkles">Wrinkles (Rides)</option>
+          </select>
+        </label>
+        <label class="field">Allergies (optionnel)
+          <input type="text" id="actifsAllergies" placeholder="ex: retinol, niacinamide" />
+        </label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="actifsSensitive" /> Peau sensible</label>
+        <label><input type="checkbox" id="actifsPregnant" /> Grossesse</label>
+        <label><input type="checkbox" id="actifsAlert" /> Simuler alerte lésion suspecte</label>
+      </div>
+      <button class="btn" id="actifsBtn">Trouver les actifs adaptés</button>
+      <div class="result" id="actifsResult"></div>
+    </div>
+
+    <!-- ONGLET 4 : ASSISTANT CONVERSATIONNEL -->
+    <div id="panel-chat" class="panel">
+      <section class="chat-card">
+        <div class="section-kicker">ASSISTANT CONVERSATIONNEL · GROQ</div>
+        <h2>Comment puis-je vous aider ?</h2>
+        <p class="skin-hint">Posez vos questions sur les soins de la peau, les ingrédients ou l’application.</p>
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="chat-welcome">Bonjour ! Vous pouvez me poser une question générale ou sur les soins de la peau.</div>
+        </div>
+        <div class="chat-notice" id="chatNotice" role="status"></div>
+        <form class="chat-composer" id="chatForm">
+          <textarea id="chatInput" rows="2" maxlength="3000" placeholder="Écrivez votre question…" aria-label="Votre question"></textarea>
+          <button class="btn chat-send" id="chatSend" type="submit">Envoyer</button>
+        </form>
+        <p class="result-disclaimer">Les réponses sont générées par l’IA, peuvent comporter des erreurs et ne remplacent pas l’avis d’un professionnel de santé. La conversation reste dans cette page et n’est pas enregistrée par l’application.</p>
+      </section>
+    </div>
+
+    </main>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Avertissement :</strong> Cet outil est un prototype d'aide à l'orientation et ne remplace en aucun cas un avis médical ou un diagnostic par un dermatologue.
+    </div>
+  </div>
+
+  <script src="/static/js/home.js?v=10" defer></script>
+</body>
+</html>

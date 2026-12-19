@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skin Agent · Connexion</title>
+  <link rel="stylesheet" href="/static/css/auth.css?v=24" />
+</head>
+<body>
+  <main class="landing-shell">
+    <nav class="landing-nav">
+      <a class="wordmark" href="#accueil" aria-label="Skin Agent accueil"><span class="wordmark-icon">S</span><span>SKIN AGENT</span></a>
+      <div class="landing-links"><a href="#approche">Notre approche</a><a href="#outils">Les outils</a><a href="#apropos">À propos</a></div>
+      <button class="nav-login js-open-auth" type="button" data-mode="login">Se connecter <span>↗</span></button>
+    </nav>
+    <section class="landing-hero" id="accueil">
+      <div class="landing-copy">
+        <div class="eyebrow">ANALYSE CUTANÉE · INFORMATION & SOIN</div>
+        <h1>Comprendre sa peau,<br><em>à son rythme.</em></h1>
+        <p>Une première orientation pour explorer les zones d’imperfections, lire les ingrédients d’un produit et mieux préparer ses questions.</p>
+        <div class="hero-actions"><button class="hero-primary js-open-auth" type="button" data-mode="register">Commencer</button><a class="hero-secondary" href="#outils">Découvrir les outils <span>↓</span></a></div>
+        <div class="hero-points"><span>01 · Photo indicative</span><span>02 · Lecture INCI</span><span>03 · Conseils informatifs</span></div>
+      </div>
+      <div class="landing-visual">
+        <img class="auth-hero" src="/assets/login-hero.jpg" alt="Portrait illustrant l’univers de Skin Agent" />
+        <div class="floating-note note-top"><span class="note-dot">✳</span> Une approche attentive à votre peau</div>
+        <div class="floating-note note-bottom"><small>VOTRE ESPACE</small><strong>Photo · Ingrédients · Profil</strong><span>Des outils pour mieux vous informer.</span></div>
+      </div>
+      <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+    </section>
+    <section class="info-section approach-section" id="approche">
+      <div class="approach-copy"><div class="section-label">NOTRE APPROCHE</div><h2>Un premier regard, des informations claires.</h2>
+        <p>Skin Agent vous aide à explorer votre peau et vos produits. Les résultats sont indicatifs : ils ne remplacent pas l’avis d’un professionnel de santé.</p>
+        <button class="hero-primary js-open-auth" type="button" data-mode="register">Découvrir mon espace</button>
+      </div>
+      <div class="approach-visual" aria-label="Les trois étapes de Skin Agent">
+        <div class="approach-orb">S</div><div class="approach-card"><span>VOTRE PARCOURS</span><strong>Une étape à la fois</strong><div><i>01</i> Observer votre peau</div><div><i>02</i> Lire les ingrédients</div><div><i>03</i> Comprendre les options</div></div>
+        <div class="approach-caption">Des informations pour avancer sereinement.</div>
+      </div>
+    </section>
+    <section class="info-section tools-section" id="outils">
+      <div class="section-label">LES OUTILS</div><h2>Trois façons de mieux vous informer.</h2>
+      <div class="tool-cards"><article><span>01</span><h3>Photo de peau</h3><p>Visualisez les zones candidates d’imperfections repérées par le modèle.</p></article><article><span>02</span><h3>Lecture d’étiquette</h3><p>Scannez une liste INCI pour extraire ses ingrédients et obtenir une évaluation informative.</p></article><article><span>03</span><h3>Assistant peau</h3><p>Posez vos questions et explorez des informations générales sur les soins.</p></article></div>
+    </section>
+    <section class="info-section about-section" id="apropos">
+      <div><div class="section-label">À PROPOS</div><h2>Votre peau mérite une réponse attentive.</h2></div>
+      <p>Skin Agent est un prototype d’information cutanée. Une photo ne permet pas de poser un diagnostic médical. Si une lésion change, saigne, démange ou vous inquiète, demandez l’avis d’un médecin ou d’un dermatologue.</p>
+    </section>
+    <footer class="landing-foot"><span>SKIN AGENT · Comprendre sa peau, à son rythme.</span><span>Outil informatif · Ne remplace pas un dermatologue</span></footer>
+    <section class="auth-main" id="authPanel" aria-label="Connexion et création de compte">
+      <div class="auth-card">
+        <h2 id="authTitle">Bienvenue</h2>
+        <p class="auth-subtitle" id="authSubtitle">Connectez-vous pour accéder à votre espace.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" type="button" data-mode="login">Se connecter</button>
+          <button class="auth-tab" type="button" data-mode="register">Créer un compte</button>
+        </div>
+        <form class="auth-form active" id="loginForm">
+          <label for="loginEmail">Adresse e-mail</label>
+          <input id="loginEmail" type="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.fr" />
+          <label for="loginPassword">Mot de passe</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required maxlength="1024" placeholder="Votre mot de passe" />
+          <button class="auth-submit" type="submit">SE CONNECTER</button>
+        </form>
+        <form class="auth-form" id="registerForm">
+          <label for="registerEmail">Adresse e-mail</label>
+          <input id="registerEmail" type="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.fr" />
+          <label for="registerPassword">Créer un mot de passe</label>
+          <input id="registerPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="1024" placeholder="10 caractères minimum" />
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+          <input id="confirmPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="1024" placeholder="Saisissez-le à nouveau" />
+          <button class="auth-submit" type="submit">CRÉER MON COMPTE</button>
+        </form>
+        <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+        <p class="auth-privacy">Votre compte et votre session sont stockés sur cet ordinateur. Les informations de peau ne sont pas nécessaires pour créer un compte.</p>
+      </div>
+      <button class="auth-close" id="closeAuth" type="button" aria-label="Fermer">×</button>
+    </section>
+  </main>
+  <script src="/static/js/auth.js?v=2" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

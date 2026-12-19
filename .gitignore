@@ -1,0 +1,29 @@
+# ── Environnement Python ──────────────────────────────────
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Données (trop lourdes pour git) ───────────────────────
+data/dataset acne/
+data/dataset cancer/
+
+# ── Sorties modèle ────────────────────────────────────────
+outputs/checkpoints/*.pth
+outputs/checkpoints/*.pt
+outputs/logs/
+
+# ── Jupyter ───────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── IDE ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+data/uploads/
+data/auth/
